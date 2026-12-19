@@ -1,0 +1,45 @@
+# Dependencies (NEVER commit node_modules!)
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+dist-ssr/
+*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Capacitor native build artifacts (keep android/ project config, ignore build outputs)
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+ios/
+
+# TypeScript build cache
+*.tsbuildinfo
+
+
+# Excluded internal docs & CI
+docs/
+TEAM_GUIDE.md
+.github/workflows/
