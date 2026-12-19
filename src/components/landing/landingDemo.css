@@ -1,0 +1,147 @@
+/* Scoped styles for Track 1 (lazy-loaded Landing3D) */
+
+.sr-landing-root {
+  color-scheme: light;
+}
+
+.sr-pinned-stage {
+  min-height: 100vh;
+  min-height: 100svh;
+  height: 100svh;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.sr-iphone-frame {
+  --phone-h: min(68svh, 580px);
+  height: var(--phone-h);
+  width: calc(var(--phone-h) * 9 / 19.5);
+  max-width: calc(100vw - 48px);
+  flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+  .sr-iphone-frame {
+    --phone-h: min(78svh, 700px);
+    max-width: none;
+  }
+}
+
+.sr-perspective {
+  perspective: 1400px;
+}
+
+.sr-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.sr-backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Static CSS fallback shown only if WebGL is unavailable */
+.sr-ambient-glow {
+  background: linear-gradient(160deg, #93c5fd 0%, #bfdbfe 38%, #e0f2fe 70%, #f7f9fc 100%);
+}
+
+/* Subtle center-masked dot grid behind hero headline */
+.sr-dot-grid {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.11) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 58% 54% at 50% 50%, #000 20%, transparent 100%);
+  mask-image: radial-gradient(ellipse 58% 54% at 50% 50%, #000 20%, transparent 100%);
+}
+
+@keyframes sr-text-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.sr-gradient-shimmer {
+  background-size: 220% 100%;
+  animation: sr-text-shimmer 6s ease-in-out infinite alternate;
+}
+
+/* Authentic Titanium iPhone 16 Pro hardware frame */
+.sr-iphone-titanium {
+  background: linear-gradient(145deg, #646978 0%, #3a3f4c 30%, #262a35 55%, #4a5060 100%);
+  box-shadow:
+    0 28px 65px -20px rgba(15, 23, 42, 0.28),
+    0 0 0 1px rgba(15, 23, 42, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.sr-iphone-btn-left,
+.sr-iphone-btn-right {
+  background: linear-gradient(180deg, #6a7080 0%, #3d4250 50%, #525868 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+@keyframes sr-caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.sr-typing-caret {
+  animation: sr-caret-blink 1s steps(1, end) infinite;
+}
+
+.sr-press-btn {
+  transition:
+    transform 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.sr-press-btn:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sr-hover-lift:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.sr-landing-root :focus-visible {
+  outline: 2px solid #0066ff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sr-typing-caret {
+    animation: none;
+    opacity: 0.7;
+  }
+
+  .sr-press-btn {
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .sr-press-btn:active {
+    transform: none;
+  }
+
+  .sr-gradient-shimmer {
+    animation: none;
+  }
+
+  .sr-hover-lift:hover {
+    transform: none;
+  }
+}
