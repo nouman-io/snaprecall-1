@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #f7f9fc;
+  --color-surface: #ffffff;
+  --color-surface-hover: #eff3f9;
+  --color-primary: #0066ff;
+  --color-primary-hover: #1a75ff;
+  --color-accent: #38bdf8;
+  --color-success: #059669;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  --color-border-subtle: #e2e8f0;
+  --color-error: #dc2626;
+}
+
+:root {
+  color-scheme: light;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #f7f9fc;
+    color: #0f172a;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  .font-serif-editorial {
+    font-family: 'Instrument Serif', Georgia, serif;
+  }
+}
+
+@keyframes sr-water-slosh {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Single-color half-glass water wave sloshing inside the lighter blue pill */
+.sr-liquid-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #388bff;
+}
+
+.sr-liquid-btn:hover {
+  background-color: #4a97ff;
+}
+
+.sr-liquid-btn::before,
+.sr-liquid-btn::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 440px;
+  height: 440px;
+  margin-left: -220px;
+  pointer-events: none;
+  transition: top 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Default (all devices): visible dark #0066FF wave matching the half-glass look */
+.sr-liquid-btn::before {
+  top: 56%;
+  border-radius: 44%;
+  z-index: -1;
+  background: rgba(0, 102, 255, 0.9);
+  animation: sr-water-slosh 6s linear infinite;
+}
+
+.sr-liquid-btn::after {
+  top: 62%;
+  border-radius: 46%;
+  z-index: -2;
+  background: rgba(0, 82, 224, 0.55);
+  animation: sr-water-slosh 9s linear infinite reverse;
+}
+
+@keyframes sr-download-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+.sr-apk-btn {
+  box-shadow: 0 8px 20px -8px rgba(0, 102, 255, 0.55);
+  transition:
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 220ms ease,
+    background-color 180ms ease;
+}
+
+.sr-apk-btn:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sr-liquid-btn:hover::before {
+    top: 42%;
+  }
+
+  .sr-liquid-btn:hover::after {
+    top: 48%;
+  }
+
+  .sr-apk-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 26px -8px rgba(0, 102, 255, 0.72);
+  }
+
+  .sr-apk-btn:hover .sr-download-icon {
+    animation: sr-download-nudge 900ms ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sr-liquid-btn::before,
+  .sr-liquid-btn::after {
+    display: none;
+  }
+
+  .sr-apk-btn:hover .sr-download-icon {
+    animation: none;
+  }
+}
+
+/* Subtle 3D Titanium Tilt & Metallic Bezel for iPhone Showcase */
+.sr-iphone-titanium {
+  background: linear-gradient(
+    135deg,
+    #d6d3cd 0%,
+    #8e8b84 22%,
+    #f2efe9 48%,
+    #78756e 76%,
+    #c9c5be 100%
+  );
+  box-shadow:
+    -18px 28px 55px -18px rgba(15, 23, 42, 0.35),
+    -4px 8px 18px -6px rgba(15, 23, 42, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+@media (min-width: 768px) {
+  .sr-iphone-frame {
+    transform: perspective(1200px) rotateY(8deg) rotateX(2.5deg);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .sr-iphone-frame:hover {
+    transform: perspective(1200px) rotateY(3deg) rotateX(1deg);
+  }
+}
+
+/* Camera shutter snap-open animation for InstallAppModal */
+@keyframes sr-snap-backdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sr-snap-flash {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes sr-snap-card {
+  0% {
+    opacity: 0;
+    transform: scale(1.08) rotate(-1.4deg);
+    filter: brightness(1.35);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(0.97) rotate(0.4deg);
+    filter: brightness(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+}
+
+@keyframes sr-snap-reticle {
+  0% {
+    opacity: 0;
+    transform: scale(1.16);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  70% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+.sr-snap-backdrop {
+  animation: sr-snap-backdrop 180ms ease-out both;
+}
+
+.sr-snap-flash {
+  animation: sr-snap-flash 360ms ease-out both;
+}
+
+.sr-snap-card {
+  animation: sr-snap-card 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sr-snap-reticle {
+  animation: sr-snap-reticle 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sr-snap-backdrop,
+  .sr-snap-card {
+    animation: none;
+  }
+  .sr-snap-flash,
+  .sr-snap-reticle {
+    display: none;
+  }
+}
