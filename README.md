@@ -1,4 +1,4 @@
-<div align="center">
+<div align="center" id="top">
 
 <p align="center">
   <picture>
@@ -8,10 +8,10 @@
   </picture>
 </p>
 
-### **Google Photos for Screenshots**
+### Google Photos for Screenshots
 
-**Find any screenshot in seconds — by words, visuals, or voice.**  
-100% on-device **CLIP visual search** + **OCR**, automatic smart collections, and duplicate cleanup for **Web & Android**. Zero forced cloud uploads.
+**Find any screenshot in seconds — by text, visuals, or voice.**  
+On-device **CLIP visual search**, **OCR**, automatic smart collections, and duplicate cleanup for **Web, PWA, and Android**. No forced cloud uploads.
 
 <p align="center">
   <a href="https://snaprecall-pk.vercel.app">
@@ -31,94 +31,94 @@
 </p>
 
 <p align="center">
-  <a href="#-demo-video">Demo Video</a> ·
-  <a href="#-features">Features</a> ·
-  <a href="#-how-it-works">How It Works</a> ·
-  <a href="#-tech-stack">Tech Stack</a> ·
-  <a href="#-quick-start">Quick Start</a> ·
-  <a href="#-project-structure">Structure</a> ·
-  <a href="#-contributors">Contributors</a>
+  <a href="#overview">Overview</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#tech-stack">Tech Stack</a> ·
+  <a href="#getting-started">Getting Started</a> ·
+  <a href="#project-structure">Project Structure</a> ·
+  <a href="#contributors">Contributors</a>
 </p>
 
 </div>
 
 ---
 
-## 🎯 The Problem
+## Overview
 
-Everyone's gallery is buried under hundreds of screenshots — **payment receipts, Wi-Fi passwords, flight details, UI designs, error messages, and event posters**. When you actually need one, you end up scrolling for 5 minutes and still can't find it.
+Modern photo galleries quickly fill up with hundreds of screenshots — **payment receipts, Wi-Fi passwords, flight details, UI references, error logs, and event posters**. Searching through them manually is slow and unreliable.
 
-**SnapRecall solves this.** Type or speak what you remember — in **English** or **Roman Urdu** — and SnapRecall finds the exact screenshot instantly, right on your own device.
+**SnapRecall** indexes your screenshots locally and lets you retrieve the exact image you need by typing or speaking what you remember, in **English** or **Roman Urdu**.
 
 ---
 
-## 🎬 Demo Video
+## Demo
 
-> **Coming soon** — A full walkthrough video showcasing SnapRecall's 3D landing experience, on-device hybrid search, smart collections, and duplicate studio will be embedded right here.
+> **Walkthrough video coming soon.** A guided demo covering the 3D landing experience, on-device hybrid search, smart collections, and duplicate cleanup will be embedded here.
 
 <!-- VIDEO_PLACEHOLDER: Replace this block with the demo video embed/link once uploaded -->
 
 <p align="center">
   <a href="https://snaprecall-pk.vercel.app">
-    <img src="https://img.shields.io/badge/%E2%96%B6%20Watch%20Demo-Coming%20Soon%20%7C%20Try%20Live%20App-0066FF?style=for-the-badge" alt="Demo Coming Soon - Try Live App" />
+    <img src="https://img.shields.io/badge/Try%20Live%20App-snaprecall--pk.vercel.app-0066FF?style=for-the-badge" alt="Try Live App" />
   </a>
 </p>
 
 ---
 
-## ✨ Features
+## Features
 
-### 1. 🔍 Hybrid Search — Text, Visuals & Voice
-Combines **512-d CLIP visual embeddings** with **fuzzy BM25 OCR search** using **Adaptive Reciprocal Rank Fusion (RRF)**. Understands natural **English** and **Roman Urdu** queries (automatically cleaning stopwords like `wo`, `wala`, `ka`, `ki`, `dikhao`), and supports hands-free **voice search**.
+### Hybrid Search (Text, Visuals & Voice)
+Combines **512-d CLIP visual embeddings** with **fuzzy BM25 OCR search** via **Adaptive Reciprocal Rank Fusion (RRF)**. Supports natural **English** and **Roman Urdu** queries (automatically filtering stopwords such as `wo`, `wala`, `ka`, `ki`, and `dikhao`), alongside hands-free **voice search**.
 
-| Example Query | Search Type | What It Finds |
+| Example Query | Search Mode | What It Retrieves |
 | :--- | :--- | :--- |
-| `"Wo black dashboard design with green buttons"` | Visual (CLIP dominant) | UI mockups by how they look — even with zero text match |
-| `"JazzCash payment 2500"` | OCR / Fuzzy numeric boosted | Receipts & transactions, tolerant of minor OCR typos |
-| `"JavaScript wala error"` | Hybrid (Dark-Mode OCR + CLIP) | Terminal/console errors from dark-mode screenshots |
+| `"Wo black dashboard design with green buttons"` | Visual (CLIP-dominant) | UI mockups by appearance — even without matching text |
+| `"JazzCash payment 2500"` | OCR / fuzzy numeric boost | Receipts and transaction records, tolerant of minor OCR errors |
+| `"JavaScript wala error"` | Hybrid (Dark-Mode OCR + CLIP) | Terminal and console errors from dark-mode captures |
 | `"Hackathon registration deadline"` | Hybrid (OCR + Poster CLIP) | Event flyers, dates, and announcement posters |
 
-### 2. 🌙 Dark-Mode Auto-Invert OCR
-Dark screenshots (code editors, terminals, dark apps) often break standard OCR. Before running **Tesseract.js**, SnapRecall runs a fast Canvas preprocessing pass that detects low-luminance screenshots (`avg luminance < 110`), auto-inverts colors, and boosts contrast so text stays crisp and readable.
+### Dark-Mode Auto-Invert OCR
+Dark-themed screenshots (code editors, terminals, dark apps) often degrade standard OCR accuracy. Prior to **Tesseract.js**, SnapRecall runs a fast Canvas preprocessing pass that detects low-luminance images (`avg luminance < 110`), auto-inverts colors, and boosts contrast for cleaner text extraction.
 
-### 3. 🗂️ Automatic Smart Collections
-No manual sorting. SnapRecall automatically classifies screenshots using **Zero-Shot CLIP similarity (65%) + OCR rule boosters (35%)**:
+### Automatic Smart Collections
+Screenshots are organized automatically without manual tagging using **Zero-Shot CLIP similarity (65%) + OCR rule boosters (35%)**:
 
-| Collection | What Gets Grouped |
+| Collection | Included Screenshots |
 | :--- | :--- |
-| **UI & Design** | Dashboards, websites, mobile screens & design inspiration |
-| **Receipts & Payments** | JazzCash, EasyPaisa, SadaPay, NayaPay, bank transfers & bills |
-| **Code & Errors** | VS Code, terminal stack traces, browser console & debug logs |
-| **Events & Deadlines** | Hackathon posters, registration dates & announcements |
-| **Chats & Social** | WhatsApp, Discord, X (Twitter), LinkedIn & social posts |
-| **Notes & Docs** | Lecture slides, PDF pages, articles & study notes |
+| **UI & Design** | Dashboards, web interfaces, mobile screens, and design references |
+| **Receipts & Payments** | JazzCash, EasyPaisa, SadaPay, NayaPay, bank transfers, and bills |
+| **Code & Errors** | Editors, terminal stack traces, browser console output, and debug logs |
+| **Events & Deadlines** | Hackathon posters, registration dates, and announcements |
+| **Chats & Social** | WhatsApp, Discord, X (Twitter), LinkedIn, and social threads |
+| **Notes & Docs** | Lecture slides, PDF pages, articles, and study notes |
 
-### 4. 🧹 3-Tier Duplicate Studio
-Took 3 screenshots of the same screen by mistake? SnapRecall groups duplicates in three tiers, keeps the best copy safe, and lets you clean extras in one tap:
-- **Exact Duplicates** via `SHA-256` hash
-- **Near-Duplicates** via perceptual `dHash` Hamming distance
-- **Semantic Similarities** via `CLIP` cosine similarity
+### 3-Tier Duplicate Studio
+Identifies redundant captures across three tiers, preserves the best copy, and supports one-tap cleanup:
+- **Exact duplicates** via `SHA-256` hashing
+- **Near-duplicates** via perceptual `dHash` Hamming distance
+- **Semantically similar images** via `CLIP` cosine similarity
 
-### 5. 🚀 Instant Share & Copy
-Open any screenshot in the Lightbox and send it directly to **WhatsApp**, **Facebook**, **Instagram**, **X (Twitter)**, **ChatGPT**, **Claude**, or **Gemini** — or copy it in one tap.
+### Instant Share & Copy
+Open any screenshot in the Lightbox to copy it or share directly to **WhatsApp**, **Facebook**, **Instagram**, **X (Twitter)**, **ChatGPT**, **Claude**, or **Gemini**.
 
-### 6. ✨ Interactive 3D Landing Experience
-A smooth, scroll-driven **3D** landing page introduces the product and **unmounts completely** when you enter the workspace so GPU/RAM stays completely free for on-device AI indexing.
+### Interactive 3D Landing Experience
+A scroll-driven **3D** landing page introduces the app and **unmounts completely** when entering the workspace so GPU and memory resources remain dedicated to on-device indexing.
 
-### 7. 🔒 Private by Default, Flexible When Needed
-- **Offline Scan (Default):** Indexing, embeddings, OCR, and storage run strictly on your device inside IndexedDB.
-- **HD AI Scan (Optional):** Enable anytime for ultra-accurate OCR on tiny text, dense tables, or Urdu using your own free Gemini API key.
-- **Google Drive Sync (Optional):** Back up a private copy to your own *SnapRecall Sync* folder in Google Drive if you want cross-device access.
+### Private by Default, Extensible by Choice
+- **Offline Scan (Default):** Indexing, embeddings, OCR, and storage execute strictly on-device inside IndexedDB.
+- **HD AI Scan (Optional):** Enables higher-accuracy OCR for dense tables, small text, or Urdu using your own Gemini API key.
+- **Google Drive Sync (Optional):** Backs up a private copy to a dedicated *SnapRecall Sync* folder in your own Google Drive.
 
-### 8. 📱 Works Everywhere — Web, PWA & Android
-- **Web App & Installable PWA:** Open directly in the browser on Windows, macOS, Linux, iOS, or Android — installable with offline support.
-- **Android App (Capacitor):** Select gallery folders (*Screenshots*, *WhatsApp Images*, etc.), import smoothly with progress feedback, auto-sync on reopen, and search by voice.
+### Cross-Platform Support (Web, PWA & Android)
+- **Web App & Installable PWA:** Runs directly in modern browsers on Windows, macOS, Linux, iOS, and Android with offline support.
+- **Android App (Capacitor):** Supports selecting gallery folders (*Screenshots*, *WhatsApp Images*, etc.), incremental import with progress tracking, auto-sync on reopen, and voice search.
 
 ---
 
-## 🏗️ How It Works
+## Architecture
 
-SnapRecall processes screenshots **serially (1-by-1)** inside a dedicated Web Worker to keep mobile RAM safe and the UI responsive at all times.
+SnapRecall processes screenshots **serially (1-by-1)** inside a dedicated Web Worker to keep memory usage bounded on mobile devices and the UI responsive throughout indexing.
 
 ```mermaid
 flowchart LR
@@ -135,7 +135,7 @@ flowchart LR
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Technology |
 | :--- | :--- |
@@ -145,11 +145,11 @@ flowchart LR
 | **On-Device AI** | `@huggingface/transformers` (CLIP), `tesseract.js` (OCR) |
 | **Local Database** | Dexie.js (IndexedDB) + `dexie-react-hooks` |
 | **Mobile Wrapper** | Capacitor 9 (`@capacitor/android`) |
-| **Optional Extras** | Gemini API (HD Scan), Google Drive API (BYO-Cloud Sync) |
+| **Optional Integrations** | Gemini API (HD Scan), Google Drive API (BYO-Cloud Sync) |
 
 ---
 
-## ⚡ Quick Start
+## Getting Started
 
 ### Prerequisites
 - **Node.js** 18+ and **npm**
@@ -161,7 +161,7 @@ cd snaprecall-1
 npm install
 ```
 
-### 2. Run Locally
+### 2. Start Development Server
 ```bash
 npm run dev
 ```
@@ -173,7 +173,7 @@ npm run build
 npm run preview
 ```
 
-> **Windows PowerShell tip:** If script execution is restricted, use `npm.cmd run typecheck` and `npm.cmd run build`.
+> **Windows PowerShell note:** If script execution is restricted, use `npm.cmd run typecheck` and `npm.cmd run build`.
 
 ### 4. Sync Android Project (Optional)
 ```bash
@@ -181,16 +181,16 @@ npm run cap:sync
 ```
 
 ### Optional Environment Variables
-Copy `.env.example` to `.env` if you want to enable optional cloud features (the app works 100% offline without them):
+Copy `.env.example` to `.env` to enable optional cloud integrations. The application runs fully offline without them.
 
 | Variable | Purpose |
 | :--- | :--- |
-| `VITE_GOOGLE_CLIENT_ID` | Optional Google OAuth Client ID for **Google Drive BYO-Cloud Sync** |
-| `VITE_GEMINI_API_KEY` | Optional free Google AI Studio key for 1-click **HD AI Scan** |
+| `VITE_GOOGLE_CLIENT_ID` | Google OAuth Client ID for optional **Google Drive Sync** |
+| `VITE_GEMINI_API_KEY` | Google AI Studio key for optional **HD AI Scan** |
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 snaprecall-1/
@@ -204,38 +204,40 @@ snaprecall-1/
 │   ├── icon-512.png               # PWA app icon
 │   ├── cards/                     # Showcase card assets
 │   └── demo/                      # Sample demo screenshots
-├── android/                   # Capacitor Android project
+├── android/                       # Capacitor Android project
 ├── src/
 │   ├── components/
-│   │   ├── landing/           # Isolated lazy-loaded 3D landing page
-│   │   ├── layout/            # Modals, scan mode switch, Drive sync
-│   │   ├── timeline/          # Google Photos-style screenshot timeline
-│   │   ├── lightbox/          # Full-screen preview & quick share
-│   │   ├── collections/       # Auto-grouped smart collections UI
-│   │   └── duplicates/        # Duplicate cleanup studio
-│   ├── db/                    # Dexie IndexedDB schema & queries
-│   ├── hooks/                 # Search, AI engine, voice, PWA, Drive
-│   ├── lib/                   # Search engine, intelligence, preprocessing
-│   ├── types/                 # Shared TypeScript contracts
-│   └── workers/               # Dedicated on-device AI Web Worker
-├── AGENTS.md                  # Engineering guidelines & architecture rules
-└── vite.config.ts             # Vite + PWA configuration
+│   │   ├── landing/               # Isolated lazy-loaded 3D landing page
+│   │   ├── layout/                # Modals, scan mode switch, Drive sync
+│   │   ├── timeline/              # Google Photos-style screenshot timeline
+│   │   ├── lightbox/              # Full-screen preview & quick share
+│   │   ├── collections/           # Auto-grouped smart collections UI
+│   │   └── duplicates/            # Duplicate cleanup studio
+│   ├── db/                        # Dexie IndexedDB schema & queries
+│   ├── hooks/                     # Search, AI engine, voice, PWA, Drive
+│   ├── lib/                       # Search engine, intelligence, preprocessing
+│   ├── types/                     # Shared TypeScript contracts
+│   └── workers/                   # Dedicated on-device AI Web Worker
+├── AGENTS.md                      # Engineering guidelines & architecture rules
+└── vite.config.ts                 # Vite + PWA configuration
 ```
 
 ---
 
-## ❓ FAQ
+## FAQ
 
-- **Are my screenshots uploaded to any server?**  
-  No. Offline Scan is the default — CLIP embeddings, OCR, and IndexedDB storage run strictly on your device.
-- **Why does dark-mode screenshot OCR stay accurate?**  
-  SnapRecall runs a fast Canvas auto-invert & contrast boost on low-luminance screenshots (`avg luminance < 110`) before passing them to Tesseract.js.
-- **Do I need API keys to run SnapRecall?**  
-  No. Both `VITE_GOOGLE_CLIENT_ID` and `VITE_GEMINI_API_KEY` are completely optional.
+**Are my screenshots uploaded to any server?**  
+No. Offline Scan is enabled by default — CLIP embeddings, OCR, and IndexedDB storage run strictly on your device.
+
+**How does SnapRecall handle dark-mode screenshots?**  
+Before running Tesseract.js, a Canvas preprocessing pass auto-inverts and boosts contrast on low-luminance screenshots (`avg luminance < 110`).
+
+**Are API keys required?**  
+No. Both `VITE_GOOGLE_CLIENT_ID` and `VITE_GEMINI_API_KEY` are strictly optional.
 
 ---
 
-## 🗺️ Roadmap
+## Roadmap
 
 - [x] On-device CLIP + OCR hybrid search with Roman Urdu support
 - [x] Dark-mode auto-invert preprocessing for OCR
@@ -247,22 +249,20 @@ snaprecall-1/
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/your-feature`)
+1. Fork the repository.
+2. Create a feature branch: `git checkout -b feature/your-feature`
 3. Run verification checks before committing:
    ```bash
    npm run typecheck
    npm run build
    ```
-4. Open a Pull Request
+4. Open a pull request with a concise description of your changes.
 
 ---
 
-## 👥 Contributors
-
-Built together by:
+## Contributors
 
 <table align="center">
   <tr>
@@ -297,7 +297,7 @@ Built together by:
   <img src="./public/logo-mark-transparent.png" alt="SnapRecall Mark" width="48" />
 </picture>
 
-**Built for speed, privacy, and zero screenshot chaos.**  
-[Open SnapRecall Web App →](https://snaprecall-pk.vercel.app) · [Back to top ↑](#snaprecall-logo)
+**Private, fast, on-device screenshot search.**  
+[Open SnapRecall Web App →](https://snaprecall-pk.vercel.app) · [Back to top ↑](#top)
 
 </div>
