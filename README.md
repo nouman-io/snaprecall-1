@@ -267,20 +267,16 @@ No. Both `VITE_GOOGLE_CLIENT_ID` and `VITE_GEMINI_API_KEY` are strictly optional
 <table align="center">
   <tr>
     <td align="center" width="180">
-      <a href="https://github.com/mdtalhadev1">
-        <img src="https://github.com/mdtalhadev1.png?size=100" width="80" style="border-radius: 50%;" alt="Talha" /><br />
+   <br />
         <strong>Talha</strong>
       </a>
     </td>
     <td align="center" width="180">
-      <a href="https://github.com/nouman-io">
-        <img src="https://github.com/nouman-io.png?size=100" width="80" style="border-radius: 50%;" alt="Nouman" /><br />
-        <strong>Nouman</strong>
+      <strong>Nouman</strong>
       </a>
     </td>
     <td align="center" width="180">
-      <a href="https://github.com/4hadx">
-        <img src="https://github.com/4hadx.png?size=100" width="80" style="border-radius: 50%;" alt="Ahad" /><br />
+    <br />
         <strong>Ahad</strong>
       </a>
     </td>
