@@ -250,8 +250,10 @@ Built together by:
       </a>
     </td>
     <td align="center" width="180">
-      <img src="https://ui-avatars.com/api/?name=Ahad&background=0066FF&color=ffffff&size=100&rounded=true&bold=true" width="80" alt="Ahad" /><br />
-      <strong>Ahad</strong>
+      <a href="https://github.com/4hadx">
+        <img src="https://github.com/4hadx.png?size=100" width="80" style="border-radius: 50%;" alt="Ahad" /><br />
+        <strong>Ahad</strong>
+      </a>
     </td>
   </tr>
 </table>
