@@ -224,6 +224,18 @@ snaprecall-1/
 
 ---
 
+## 🗺️ Roadmap
+
+- [x] On-device CLIP + OCR hybrid search with Roman Urdu support
+- [x] Dark-mode auto-invert preprocessing for OCR
+- [x] Automatic smart collections & 3-tier duplicate cleanup
+- [x] Installable PWA & Capacitor Android wrapper
+- [ ] Desktop live folder sync (`showDirectoryPicker`)
+- [ ] Expanded multilingual voice & OCR support
+- [ ] Demo walkthrough video embed
+
+---
+
 ## 🤝 Contributing
 
 1. Fork the repository
