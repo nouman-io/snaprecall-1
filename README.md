@@ -36,7 +36,8 @@
   <a href="#-how-it-works">How It Works</a> ·
   <a href="#-tech-stack">Tech Stack</a> ·
   <a href="#-quick-start">Quick Start</a> ·
-  <a href="#-project-structure">Structure</a>
+  <a href="#-project-structure">Structure</a> ·
+  <a href="#-contributors">Contributors</a>
 </p>
 
 </div>
@@ -227,6 +228,33 @@ snaprecall-1/
    npm run build
    ```
 4. Open a Pull Request
+
+---
+
+## 👥 Contributors
+
+Built together by:
+
+<table align="center">
+  <tr>
+    <td align="center" width="180">
+      <a href="https://github.com/mdtalhadev1">
+        <img src="https://github.com/mdtalhadev1.png?size=100" width="80" style="border-radius: 50%;" alt="Talha" /><br />
+        <strong>Talha</strong>
+      </a>
+    </td>
+    <td align="center" width="180">
+      <a href="https://github.com/nouman-io">
+        <img src="https://github.com/nouman-io.png?size=100" width="80" style="border-radius: 50%;" alt="Nouman" /><br />
+        <strong>Nouman</strong>
+      </a>
+    </td>
+    <td align="center" width="180">
+      <img src="https://ui-avatars.com/api/?name=Ahad&background=0066FF&color=ffffff&size=100&rounded=true&bold=true" width="80" alt="Ahad" /><br />
+      <strong>Ahad</strong>
+    </td>
+  </tr>
+</table>
 
 ---
 
