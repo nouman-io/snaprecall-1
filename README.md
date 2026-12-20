@@ -224,6 +224,17 @@ snaprecall-1/
 
 ---
 
+## ❓ FAQ
+
+- **Are my screenshots uploaded to any server?**  
+  No. Offline Scan is the default — CLIP embeddings, OCR, and IndexedDB storage run strictly on your device.
+- **Why does dark-mode screenshot OCR stay accurate?**  
+  SnapRecall runs a fast Canvas auto-invert & contrast boost on low-luminance screenshots (`avg luminance < 110`) before passing them to Tesseract.js.
+- **Do I need API keys to run SnapRecall?**  
+  No. Both `VITE_GOOGLE_CLIENT_ID` and `VITE_GEMINI_API_KEY` are completely optional.
+
+---
+
 ## 🗺️ Roadmap
 
 - [x] On-device CLIP + OCR hybrid search with Roman Urdu support
