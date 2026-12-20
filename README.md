@@ -54,15 +54,24 @@ Modern photo galleries quickly fill up with hundreds of screenshots — **paymen
 
 ## Demo
 
-> **Walkthrough video coming soon.** A guided demo covering the 3D landing experience, on-device hybrid search, smart collections, and duplicate cleanup will be embedded here.
+Watch a quick walkthrough of SnapRecall's interactive **3D** landing experience — covering the **Chaos**, **Visual**, **OCR**, and **Hybrid** chapters, capabilities, privacy guarantees, and multi-platform support.
 
-<!-- VIDEO_PLACEHOLDER: Replace this block with the demo video embed/link once uploaded -->
+<div align="center">
 
-<p align="center">
+<video src="./assets/snaprecall-demo.mp4" controls muted loop playsinline width="100%">
+  Your viewer does not support inline video playback. You can <a href="./assets/snaprecall-demo.mp4">watch or download the demo video here</a>.
+</video>
+
+<p>
+  <a href="./assets/snaprecall-demo.mp4">
+    <img src="https://img.shields.io/badge/%E2%96%B6%20Watch%20Demo%20Video-snaprecall--demo.mp4-0066FF?style=for-the-badge" alt="Watch Demo Video" />
+  </a>
   <a href="https://snaprecall-pk.vercel.app">
-    <img src="https://img.shields.io/badge/Try%20Live%20App-snaprecall--pk.vercel.app-0066FF?style=for-the-badge" alt="Try Live App" />
+    <img src="https://img.shields.io/badge/Try%20Live%20App-snaprecall--pk.vercel.app-059669?style=for-the-badge&logo=vercel&logoColor=white" alt="Try Live App" />
   </a>
 </p>
+
+</div>
 
 ---
 
@@ -245,7 +254,7 @@ No. Both `VITE_GOOGLE_CLIENT_ID` and `VITE_GEMINI_API_KEY` are strictly optional
 - [x] Installable PWA & Capacitor Android wrapper
 - [ ] Desktop live folder sync (`showDirectoryPicker`)
 - [ ] Expanded multilingual voice & OCR support
-- [ ] Demo walkthrough video embed
+- [x] Demo walkthrough video embed
 
 ---
 
