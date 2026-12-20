@@ -195,11 +195,15 @@ Copy `.env.example` to `.env` if you want to enable optional cloud features (the
 ```text
 snaprecall-1/
 ├── public/
-│   ├── logo-full.jpg          # Full SnapRecall brand logo
-│   ├── logo-mark.jpg          # Square viewfinder mark
-│   ├── icon-512.png           # PWA app icon
-│   ├── cards/                 # Showcase card assets
-│   └── demo/                  # Sample demo screenshots
+│   ├── logo-full.jpg              # Full SnapRecall brand logo (JPG)
+│   ├── logo-full-transparent.png  # Transparent logo (Light mode)
+│   ├── logo-full-dark.png         # Transparent logo (Dark mode)
+│   ├── logo-mark.jpg              # Square viewfinder mark (JPG)
+│   ├── logo-mark-transparent.png  # Transparent mark (Light mode)
+│   ├── logo-mark-dark.png         # Transparent mark (Dark mode)
+│   ├── icon-512.png               # PWA app icon
+│   ├── cards/                     # Showcase card assets
+│   └── demo/                      # Sample demo screenshots
 ├── android/                   # Capacitor Android project
 ├── src/
 │   ├── components/
