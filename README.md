@@ -298,6 +298,6 @@ Built together by:
 </picture>
 
 **Built for speed, privacy, and zero screenshot chaos.**  
-[Open SnapRecall Web App →](https://snaprecall-pk.vercel.app)
+[Open SnapRecall Web App →](https://snaprecall-pk.vercel.app) · [Back to top ↑](#snaprecall-logo)
 
 </div>
