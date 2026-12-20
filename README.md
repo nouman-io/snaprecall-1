@@ -1,7 +1,11 @@
 <div align="center">
 
 <p align="center">
-  <img src="./public/logo-full.jpg" alt="SnapRecall Logo" width="460" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./public/logo-full-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="./public/logo-full-transparent.png" />
+    <img src="./public/logo-full-transparent.png" alt="SnapRecall Logo" width="420" />
+  </picture>
 </p>
 
 ### **Google Photos for Screenshots**
@@ -228,7 +232,11 @@ snaprecall-1/
 
 <div align="center">
 
-<img src="./public/logo-mark.jpg" alt="SnapRecall Mark" width="44" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./public/logo-mark-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="./public/logo-mark-transparent.png" />
+  <img src="./public/logo-mark-transparent.png" alt="SnapRecall Mark" width="48" />
+</picture>
 
 **Built for speed, privacy, and zero screenshot chaos.**  
 [Open SnapRecall Web App →](https://snaprecall-pk.vercel.app)
