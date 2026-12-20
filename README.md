@@ -4,7 +4,7 @@
 > Search your screenshots by **words**, **visual appearance**, or **voice** — right on your own device, with zero forced cloud uploads.
 
 🌐 **Use Web App:** [snaprecall-pk.vercel.app](https://snaprecall-pk.vercel.app)  
-📱 **Download Android APK:** [Get Latest Version](https://github.com/mdtalhadev1/snaprecall/releases/latest)
+
 
 ---
 
