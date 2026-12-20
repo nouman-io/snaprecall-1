@@ -6,6 +6,7 @@ node_modules/
 # Build outputs
 dist/
 dist-ssr/
+dev-dist/
 *.local
 
 # Logs
@@ -21,11 +22,14 @@ pnpm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+desktop.ini
+*.swp
+*.swo
 
 # Environment variables
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
 # Capacitor native build artifacts (keep android/ project config, ignore build outputs)
 android/.gradle/
@@ -33,11 +37,13 @@ android/build/
 android/app/build/
 android/local.properties
 *.apk
+*.aab
+*.jks
+*.keystore
 ios/
 
 # TypeScript build cache
 *.tsbuildinfo
-
 
 # Excluded internal docs & CI
 docs/
