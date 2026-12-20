@@ -173,6 +173,8 @@ npm run build
 npm run preview
 ```
 
+> **Windows PowerShell tip:** If script execution is restricted, use `npm.cmd run typecheck` and `npm.cmd run build`.
+
 ### 4. Sync Android Project (Optional)
 ```bash
 npm run cap:sync
