@@ -58,7 +58,9 @@ Watch a quick walkthrough of SnapRecall's interactive **3D** landing experience 
 
 <div align="center">
 
-<video src="./assets/snaprecall-demo.mp4" autoplay muted loop playsinline controls width="100%"></video>
+https://github.com/user-attachments/assets/3f9491d1-ef90-43c8-bd79-fa5bf77327ab
+
+
 
 <p>
   <a href="./assets/snaprecall-demo.mp4">
